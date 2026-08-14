@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""email-cli — read/search/send mail via IMAP/SMTP app passwords from ~/.pi/agent/auth.json.
+"""email-cli — read/search/send mail via IMAP/SMTP app passwords from a local auth file.
 
 Accounts are named gmail-a1, gmail-a2, ... in the auth file (any IMAP/SMTP host works;
 Gmail app passwords are the tested path).
