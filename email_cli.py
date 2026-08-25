@@ -5,9 +5,9 @@ Accounts are named gmail-a1, gmail-a2, ... in the auth file (any IMAP/SMTP host 
 Gmail app passwords are the tested path).
 Usage:
   email-cli accounts
-  email-cli list [--account a1] [--since YYYY-MM-DD] [--limit N] [--job] [--all] [--json]
-  email-cli read <MSGID> [--account a1] [--raw]
+  email-cli list [--account a1] [--since YYYY-MM-DD] [--limit N] [--job] [--json]
   email-cli search <text> [--account a1] [--since YYYY-MM-DD] [--limit N] [--job]
+  email-cli read <id> [--account a1] [--raw]
   email-cli send --to x@y.z --subject S --body T | --body-file F [--account a1] [--dry-run]
 Output is JSON on stdout (one line per list row unless --json wraps).
 """
@@ -37,6 +37,7 @@ def dec(s):
 
 
 def body_text(msg):
+    """Extract first text/plain payload; return '' if none."""
     for part in msg.walk():
         if part.get_content_type() == "text/plain" and part.get_payload():
             try:
@@ -79,9 +80,7 @@ def main():
     pl.add_argument("--since", help="YYYY-MM-DD")
     pl.add_argument("--limit", type=int, default=50)
     pl.add_argument("--job", action="store_true", help="only job-related mail")
-    pl.add_argument("--all", action="store_true", help="search whole inbox (needed with --since)")
     pl.add_argument("--json", action="store_true", help="single JSON array")
-
     pr = sub.add_parser("read", help="read one message by id")
     pr.add_argument("id")
     pr.add_argument("--account", default="a1")
